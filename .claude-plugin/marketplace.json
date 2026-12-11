@@ -1,0 +1,13 @@
+{
+  "name": "auditoria-seguranca-app",
+  "owner": { "name": "Roberto Pannain" },
+  "plugins": [
+    {
+      "name": "auditoria-seguranca-app",
+      "source": "./",
+      "description": "Auditoria de segurança das 14 falhas que um hacker testa no seu app, só lendo o código.",
+      "version": "1.0.0",
+      "skills": ["./skills/auditoria-seguranca-app"]
+    }
+  ]
+}
