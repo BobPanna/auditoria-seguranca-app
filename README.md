@@ -1,16 +1,22 @@
-# Auditoria AppSec: as 16 falhas que um hacker testa no seu app
+# Auditoria AppSec: as 20 falhas que um hacker testa no seu app
 
-Skill para o Claude que audita o código do seu app atrás das 16 falhas de segurança mais testadas por atacantes: controle de acesso quebrado, IDOR, escalação de privilégio, segredos expostos, vazamento no Git, CORS e headers, dependências vulneráveis, preço manipulado, webhook sem assinatura, race condition em cupom, banco sem RLS, injeção e XSS, upload inseguro, prompt injection e mais.
+Skill para o Claude que audita o código do seu app atrás das 20 falhas de segurança mais testadas por atacantes: controle de acesso quebrado, IDOR, escalação de privilégio, JWT e sessão, segredos expostos, vazamento no Git, CORS e headers, stack desatualizada e CVEs, SSRF, preço manipulado, webhook sem assinatura, race condition em cupom, abuso de custo, banco sem RLS, injeção e XSS, upload inseguro, prompt injection, erros e logs vazando dados.
 
 A skill trabalha em **modo somente leitura**: não altera arquivos, não roda migrações, não instala pacotes e não testa nada em produção ou staging. Chaves e senhas encontradas aparecem mascaradas (só os 4 primeiros caracteres). No fim, entrega:
 
 - resumo executivo com a stack detectada;
-- tabela das 16 falhas por severidade, com status e evidência `arquivo:linha`;
+- tabela das 20 falhas por severidade, com status e evidência `arquivo:linha`;
 - detalhamento técnico com a correção exata;
 - plano de ação priorizado;
 - checklist do que conferir nos painéis externos (Supabase, Firebase, Stripe, Vercel, Cloudflare, AWS).
 
 Depois espera a sua aprovação e corrige um item por vez.
+
+## Versões
+
+- **v2.1:** 20 falhas. Checagem de stack desatualizada e CVEs reforçada (runtime fora de suporte vira Crítica), mais JWT e sessão, SSRF, abuso de custo e rate limit, erros e logs vazando dados, e premium validado só no cliente.
+- **v2.0:** 16 falhas, modo somente leitura e mascaramento de segredos.
+- **v1.0:** 14 falhas.
 
 ## Como instalar
 
