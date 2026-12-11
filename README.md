@@ -1,15 +1,16 @@
-# Auditoria de segurança: as 14 falhas que um hacker testa no seu app
+# Auditoria AppSec: as 16 falhas que um hacker testa no seu app
 
-Skill para o Claude que audita o código do seu app atrás das 14 falhas de segurança mais testadas por atacantes: admin sem proteção, dados de outro usuário via troca de ID, chaves secretas expostas, preço calculado no cliente, webhook sem assinatura, banco sem RLS, XSS, prompt injection em funções de IA e mais.
+Skill para o Claude que audita o código do seu app atrás das 16 falhas de segurança mais testadas por atacantes: controle de acesso quebrado, IDOR, escalação de privilégio, segredos expostos, vazamento no Git, CORS e headers, dependências vulneráveis, preço manipulado, webhook sem assinatura, race condition em cupom, banco sem RLS, injeção e XSS, upload inseguro, prompt injection e mais.
 
-A skill **só investiga e relata**. Ela não altera arquivos, não roda migrações e não testa nada em produção. No fim, entrega:
+A skill trabalha em **modo somente leitura**: não altera arquivos, não roda migrações, não instala pacotes e não testa nada em produção ou staging. Chaves e senhas encontradas aparecem mascaradas (só os 4 primeiros caracteres). No fim, entrega:
 
-- o status de cada falha (vulnerável, protegido ou "não dá pra saber pelo código") com arquivo e linha;
-- uma tabela da mais grave pra menos grave;
-- o plano de correção em ordem;
-- a lista do que conferir fora do código (Supabase, Firebase, Stripe, lojas).
+- resumo executivo com a stack detectada;
+- tabela das 16 falhas por severidade, com status e evidência `arquivo:linha`;
+- detalhamento técnico com a correção exata;
+- plano de ação priorizado;
+- checklist do que conferir nos painéis externos (Supabase, Firebase, Stripe, Vercel, Cloudflare, AWS).
 
-E espera a sua aprovação antes de corrigir qualquer coisa.
+Depois espera a sua aprovação e corrige um item por vez.
 
 ## Como instalar
 
